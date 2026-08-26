@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Rave - Компьютерный клуб</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const slider = document.getElementById('slider');
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dots');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentIndex = 0;
+        let interval;
+
+        // Проверка что элементы найдены
+        if (!slider || !dotsContainer || !prevBtn || !nextBtn) {
+            console.error('Ошибка: не найдены элементы слайдера');
+            return;
+        }
+
+        // Создаем точки
+        slides.forEach((_, index) => {
+            const dot = document.createElement('span');
+            dot.addEventListener('click', () => goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.slider-dots span');
+
+        function goToSlide(index) {
+            if (index < 0) index = slides.length - 1;
+            if (index >= slides.length) index = 0;
+            currentIndex = index;
+            slider.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+            updateDots();
+        }
+
+        function updateDots() {
+            dots.forEach(function(dot, index) {
+                if (index === currentIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            goToSlide(currentIndex + 1);
+            resetInterval();
+        }
+
+        function prevSlide() {
+            goToSlide(currentIndex - 1);
+            resetInterval();
+        }
+
+        function resetInterval() {
+            clearInterval(interval);
+            interval = setInterval(function() {
+                goToSlide(currentIndex + 1);
+            }, 5000);
+        }
+
+        // Кнопки
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+
+        // Запускаем автоперелистывание
+        interval = setInterval(function() {
+            goToSlide(currentIndex + 1);
+        }, 5000);
+
+        // Ставим первую точку активной
+        updateDots();
+
+        // Свайп для мобильных
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        slider.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        slider.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            var diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+        });
+    });
+</script>
+<script>
+    // Копирование промокода
+function copyPromo() {
+    const promoCode = document.getElementById('promoCode');
+    const button = document.querySelector('.promo-copy');
+    
+    // Создаем временный input для копирования
+    const input = document.createElement('input');
+    input.value = promoCode.textContent;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand('copy');
+    document.body.removeChild(input);
+    
+    // Меняем текст кнопки
+    button.textContent = '✅ Скопировано!';
+    button.classList.add('copied');
+    
+    setTimeout(() => {
+        button.textContent = '📋 Копировать';
+        button.classList.remove('copied');
+    }, 2500);
+}
+</script>
+<script>
+  function copyPromo() {
+    const promoCode = document.getElementById('promoCode');
+    const button = document.querySelector('.promo-copy');
+    
+    // Копируем
+    const input = document.createElement('input');
+    input.value = promoCode.textContent;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand('copy');
+    document.body.removeChild(input);
+    
+    // Меняем кнопку
+    button.textContent = '✅ Скопировано!';
+    button.classList.add('copied');
+    
+    // Добавляем эффект пульсации на промокод
+    promoCode.style.transform = 'scale(1.1)';
+    promoCode.style.transition = 'all 0.3s ease';
+    promoCode.style.boxShadow = '0 0 40px rgba(34, 197, 94, 0.5)';
+    promoCode.style.borderColor = '#22c55e';
+    
+    setTimeout(() => {
+        button.textContent = '📋 Копировать';
+        button.classList.remove('copied');
+        promoCode.style.transform = 'scale(1)';
+        promoCode.style.boxShadow = 'none';
+        promoCode.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+    }, 2500);
+}
+</script>
+
+<script>
+    // ===== ПЛАВНЫЙ СКРОЛЛ ДЛЯ КОНТАКТОВ СО СМЕЩЕНИЕМ =====
+    document.addEventListener('DOMContentLoaded', function() {
+        // Находим все ссылки на контакты (и в навигации, и в футере)
+        const contactsLinks = document.querySelectorAll('a[href="#contacts"]');
+        
+        contactsLinks.forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector('#contacts');
+                if (target) {
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - -70;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    });
+</script>
+
+<script>
+    // ===== ПЛАВНЫЙ СКРОЛЛ ДЛЯ ГАЛЕРЕИ СО СМЕЩЕНИЕМ =====
+    document.addEventListener('DOMContentLoaded', function() {
+        // Находим все ссылки на галерею (и в навигации, и в футере)
+        const galleryLinks = document.querySelectorAll('a[href="#gallery"]');
+        
+        galleryLinks.forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector('#gallery');
+                if (target) {
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - -115;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    });
+</script>
+
+<script>
+    // ===== МОДАЛЬНОЕ ОКНО ДЛЯ EMAIL =====
+function openModal() {
+    document.getElementById('emailModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    document.getElementById('emailModal').classList.remove('active');
+    document.body.style.overflow = 'auto';
+    document.getElementById('emailForm').reset();
+    document.getElementById('formStatus').textContent = '';
+    document.getElementById('formStatus').className = 'form-status';
+}
+
+// Закрытие по клику вне окна
+document.addEventListener('click', function(e) {
+    const modal = document.getElementById('emailModal');
+    if (e.target === modal) {
+        closeModal();
+    }
+});
+
+// Закрытие по ESC
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeModal();
+    }
+});
+
+function sendEmail(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('userName').value.trim();
+    const email = document.getElementById('userEmail').value.trim();
+    const message = document.getElementById('userMessage').value.trim();
+    const status = document.getElementById('formStatus');
+    
+    // Проверка имени
+    if (!name) {
+        status.textContent = '❌ Введите ваше имя';
+        status.className = 'form-status error';
+        return;
+    }
+    
+    // Проверка email
+    if (!email) {
+        status.textContent = '❌ Введите ваш email';
+        status.className = 'form-status error';
+        return;
+    }
+    
+    if (!email.includes('@')) {
+        status.textContent = '❌ Email должен содержать символ @';
+        status.className = 'form-status error';
+        return;
+    }
+    
+    if (!email.includes('.')) {
+        status.textContent = '❌ Email должен содержать символ .';
+        status.className = 'form-status error';
+        return;
+    }
+    
+    if (email.indexOf('@') === 0 || email.indexOf('@') === email.length - 1) {
+        status.textContent = '❌ Некорректный email (проверьте @)';
+        status.className = 'form-status error';
+        return;
+    }
+    
+    const atIndex = email.indexOf('@');
+    const dotIndex = email.lastIndexOf('.');
+    if (dotIndex < atIndex + 2 || dotIndex === email.length - 1) {
+        status.textContent = '❌ Некорректный email (проверьте домен)';
+        status.className = 'form-status error';
+        return;
+    }
+    
+    if (!message) {
+        status.textContent = '❌ Введите ваше сообщение';
+        status.className = 'form-status error';
+        return;
+    }
+    
+    status.textContent = '⏳ Отправка...';
+    status.className = 'form-status';
+    
+    fetch('https://formsubmit.co/ajax/590db528b8528a66e8338cf1a0cf8798', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+            name: name,
+            email: email,
+            message: message,
+            _captcha: 'false'
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success === 'true' || data.message === 'OK') {
+            status.textContent = '✅ Сообщение отправлено! Мы свяжемся с вами в ближайшее время.';
+            status.className = 'form-status success';
+            document.getElementById('emailForm').reset();
+            setTimeout(closeModal, 3000);
+        } else {
+            status.textContent = '❌ Ошибка отправки. Попробуйте позже.';
+            status.className = 'form-status error';
+        }
+    })
+    .catch(error => {
+        status.textContent = '❌ Ошибка отправки. Попробуйте позже.';
+        status.className = 'form-status error';
+    });
+}
+</script>
+<body>
+    <!-- Логотип во всю ширину с кнопками -->
+    <header class="header">
+        <div class="logo-wrapper">
+            <img src="img/лого.png" alt="Cyber Rave" class="logo-full">
+           <nav class="nav">
+   <div class="dropdown">
+    <a href="#" class="dropdown-toggle">КЛУБЫ</a>
+    <div class="dropdown-menu">
+        <div class="dropdown-sub">
+            <s class="sub-toggle" onclick="location.href='/prices.html#prices'">Барнаул</s>
+            <div class="dropdown-submenu">
+                <s onclick="location.href='/prices.html#prices'">Ленина</s>
+                <s onclick="location.href='/prices.html#prices'">Пушкина</s>
+                <s onclick="location.href='/prices.html#prices'">Строителей</s>
+                <s onclick="location.href='/prices.html#prices'">Молодежная</s>
+                <s onclick="location.href='/prices.html#prices'">Советская</s>
+            </div>
+        </div>
+        <div class="dropdown-sub">
+            <s class="sub-toggle" onclick="location.href='/prices.html#prices'">Новосибирск</s>
+            <div class="dropdown-submenu">
+                <s onclick="location.href='/prices.html#prices'">Ленина</s>
+                <s onclick="location.href='/prices.html#prices'">Красный</s>
+                <s onclick="location.href='/prices.html#prices'">Гоголя</s>
+            </div>
+        </div>
+    </div>
+</div>
+    <a href="#gallery" class="smooth-scroll">Галерея</a>
+    <a href="#contacts" class="smooth-scroll">Контакты</a>
+</nav>
+    </header>
+    <!-- После header, перед about -->
+<div class="divider-glow"></div>
+    <!-- Второй блок - О клубе -->
+    <section class="about">
+        <div class="container">
+            <div class="about-header">
+                <span class="badge">✦ КИБЕРПРОСТРАНСТВО</span>
+                <h2>Место где рождаются</h2>
+                <h2 class="champions">ЧЕМПИОНЫ</h2>
+                <p class="subtitle">Не просто компьютерный клуб — твоя новая игровая вселенная</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-item">
+                    <div class="item-icon">
+                        <img src="https://img.icons8.ru/?size=100&id=52550&format=png&color=000000" alt="VK" class="social-icon" width="50" height="50">
+                    </div>
+                    <h3>Топовое железо</h3>
+                    <p>RTX 4090, Intel i9, 64 ГБ ОЗУ и мониторы 240 Гц — никаких компромиссов</p>
+                    <div class="item-line"></div>
+                </div>
+                <div class="about-item">
+                    <div class="item-icon">
+                        <img src="https://img.icons8.ru/?size=100&id=43668&format=png&color=000000" alt="VK" class="social-icon" width="50" height="50">
+                    </div>
+                    <h3>Турниры каждую неделю</h3>
+                    <p>CS2, Dota 2, Valorant. Призовой фонд до 50 000 ₽. Покажи, на что способен</p>
+                    <div class="item-line"></div>
+                </div>
+                <div class="about-item">
+                    <div class="item-icon">
+
+                    </div>
+                    <img src="https://img.icons8.ru/?size=100&id=gi3mmVWCiOl4&format=png&color=000000" alt="VK" class="social-icon" width="50" height="50">
+                    <h3>200+ игр</h3>
+                    <p>От киберспорта до новинок. Любая игра уже установлена и ждет тебя</p>
+                    <div class="item-line"></div>
+                </div>
+                <div class="about-item">
+                    <div class="item-icon">
+                        <img src="https://img.icons8.ru/?size=100&id=9rHXIgTO91mc&format=png&color=000000" alt="VK" class="social-icon" width="50" height="50">
+                    </div>
+                    <h3>Комфорт 24/7</h3>
+                    <p>Игровые кресла, кондиционеры, бесплатный чай/кофе и дружеская атмосфера</p>
+                    <div class="item-line"></div>
+                </div>
+            </div>
+            <div class="about-stats">
+                <div class="stat">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">довольных игроков</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">проведенных турниров</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">200+</span>
+                    <span class="stat-label">игр в библиотеке</span>
+                </div>
+            </div>
+                        <!-- Отзывы -->
+                        <!-- Отзывы -->
+                        <!-- Отзывы -->
+            <div class="reviews">
+                <h3 class="reviews-title">Нас выбирают</h3>
+                <div class="reviews-wrapper">
+                    <div class="reviews-track" id="reviewsTrack">
+                        <!-- Отзыв 1 -->
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Лучший компьютерный клуб в городе! Топовое железо, удобные кресла, приятная атмосфера. Провожу здесь все выходные"</p>
+                            <div class="review-author">
+                                <span class="review-name">Алексей Смирнов</span>
+                            </div>
+                        </div>
+                        <!-- Отзыв 2 -->
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Отличное место для турниров! Каждую пятницу собираемся командой, админ всегда помогает с настройками. Рекомендую!"</p>
+                            <div class="review-author">
+                                <span class="review-name">Дмитрий Волков</span>
+                            </div>
+                        </div>
+                        <!-- Отзыв 3 -->
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Приятно удивлен. Чисто, стильно, мощные компьютеры. Отдельное спасибо за чай и печеньки"</p>
+                            <div class="review-author">
+                                <span class="review-name">Екатерина Морозова</span>
+                            </div>
+                        </div>
+                        <!-- Отзыв 4 -->
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Лучшее место для киберспорта! Здесь я нашел друзей и стал намного лучше играть. Очень крутая атмосфера"</p>
+                            <div class="review-author">
+                                <span class="review-name">Иван Новиков</span>
+                            </div>
+                        </div>
+                        <!-- Отзыв 5 -->
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Хожу уже год, ни разу не пожалел. Постоянно обновляют железо, турниры каждый месяц — кайф!"</p>
+                            <div class="review-author">
+                                <span class="review-name">Ольга Кузнецова</span>
+                            </div>
+                        </div>
+                        <!-- Отзыв 6 -->
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Очень рада, что открыли этот клуб. Теперь есть где собраться с друзьями и поиграть в новинки"</p>
+                            <div class="review-author">
+                                <span class="review-name">Мария Соколова</span>
+                            </div>
+                        </div>
+                        <!-- Отзыв 7 -->
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Ребята, вы лучшие! Отличный сервис, всегда чисто, клавиатуры и мыши как новые. Вернусь еще не раз"</p>
+                            <div class="review-author">
+                                <span class="review-name">Артем Белов</span>
+                            </div>
+                        </div>
+                        <!-- Отзыв 8 -->
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Самый крутой клуб в районе! Познакомился с кучей классных ребят, теперь играем вместе постоянно"</p>
+                            <div class="review-author">
+                                <span class="review-name">Максим Федоров</span>
+                            </div>
+                        </div>
+                        <!-- Отзыв 9 -->
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Очень стильный дизайн и мощные компьютеры. Отличное место для стримов, все работает идеально"</p>
+                            <div class="review-author">
+                                <span class="review-name">Анна Громова</span>
+                            </div>
+                        </div>
+                        <!-- Отзыв 10 -->
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Лучший клуб для киберспорта! Организация турниров на высшем уровне, призовые фонды радуют"</p>
+                            <div class="review-author">
+                                <span class="review-name">Сергей Орлов</span>
+                            </div>
+                        </div>
+                        <!-- Отзыв 11 -->
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Хожу с друзьями каждую неделю. Классная атмосфера, приятный персонал, отличные цены"</p>
+                            <div class="review-author">
+                                <span class="review-name">Елена Зайцева</span>
+                            </div>
+                        </div>
+                        <!-- Отзыв 12 -->
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Всегда есть свободные места, компьютеры супер, мониторы 240 Гц — играть одно удовольствие"</p>
+                            <div class="review-author">
+                                <span class="review-name">Павел Соловьев</span>
+                            </div>
+                        </div>
+                        <!-- Дублируем все 12 отзывов для бесконечной прокрутки -->
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Лучший компьютерный клуб в городе! Топовое железо, удобные кресла, приятная атмосфера. Провожу здесь все выходные"</p>
+                            <div class="review-author">
+                                <span class="review-name">Алексей Смирнов</span>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Отличное место для турниров! Каждую пятницу собираемся командой, админ всегда помогает с настройками. Рекомендую!"</p>
+                            <div class="review-author">
+                                <span class="review-name">Дмитрий Волков</span>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Приятно удивлен. Чисто, стильно, мощные компьютеры. Отдельное спасибо за чай и печеньки"</p>
+                            <div class="review-author">
+                                <span class="review-name">Екатерина Морозова</span>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Лучшее место для киберспорта! Здесь я нашел друзей и стал намного лучше играть. Очень крутая атмосфера"</p>
+                            <div class="review-author">
+                                <span class="review-name">Иван Новиков</span>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Хожу уже год, ни разу не пожалел. Постоянно обновляют железо, турниры каждый месяц — кайф!"</p>
+                            <div class="review-author">
+                                <span class="review-name">Ольга Кузнецова</span>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Очень рада, что открыли этот клуб. Теперь есть где собраться с друзьями и поиграть в новинки"</p>
+                            <div class="review-author">
+                                <span class="review-name">Мария Соколова</span>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Ребята, вы лучшие! Отличный сервис, всегда чисто, клавиатуры и мыши как новые. Вернусь еще не раз"</p>
+                            <div class="review-author">
+                                <span class="review-name">Артем Белов</span>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Самый крутой клуб в районе! Познакомился с кучей классных ребят, теперь играем вместе постоянно"</p>
+                            <div class="review-author">
+                                <span class="review-name">Максим Федоров</span>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Очень стильный дизайн и мощные компьютеры. Отличное место для стримов, все работает идеально"</p>
+                            <div class="review-author">
+                                <span class="review-name">Анна Громова</span>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Лучший клуб для киберспорта! Организация турниров на высшем уровне, призовые фонды радуют"</p>
+                            <div class="review-author">
+                                <span class="review-name">Сергей Орлов</span>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Хожу с друзьями каждую неделю. Классная атмосфера, приятный персонал, отличные цены"</p>
+                            <div class="review-author">
+                                <span class="review-name">Елена Зайцева</span>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Всегда есть свободные места, компьютеры супер, мониторы 240 Гц — играть одно удовольствие"</p>
+                            <div class="review-author">
+                                <span class="review-name">Павел Соловьев</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-cta">
+                <p class="slogan">Стань частью киберсемьи 
+                     <img src="https://img.icons8.ru/?size=100&id=5TRav1-SpMcu&format=png&color=000000" alt="VK" class="social-icon" width="80" height="80">
+                </p>
+                <a onclick="location.href='/prices.html#prices'"class="cta-btn">Выбрать клуб</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Переход 2 → 3 блок (бегущий огонек) -->
+    <div class="divider-running-light">
+        <div class="running-track">
+            <span class="running-dot"></span>
+        </div>
+    </div>
+        <!-- Третий блок - Галерея -->
+<!-- Третий блок - Галерея -->
+<section class="gallery" id="gallery">
+    <div class="container">
+        <div class="gallery-header">
+            <span class="badge">📸 НАША АТМОСФЕРА</span>
+            <h2>Место Чемпионов</h2>
+            <p class="subtitle"></p>
+        </div>
+        <div class="slider-container">
+    <div class="slider-wrapper">
+        <div class="slider" id="slider">
+            <div class="slide">
+                <div class="slide-inner">
+                    <img src="img/лого.png" alt="Зал 1">
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-inner">
+                    <img src="img/gallery1.jpg" alt="Зал 2">
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-inner">
+                    <img src="img/gallery2.jpg" alt="Зал 3">
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-inner">
+                    <img src="img/gallery3.jpg" alt="Турнир">
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-inner">
+                    <img src="img/gallery4.jpg" alt="Игровые места">
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="slider-btn prev" id="prevBtn">‹</button>
+    <button class="slider-btn next" id="nextBtn">›</button>
+</div>
+        <div class="slider-dots" id="dots"></div>
+    </div>
+</section>
+<!-- Переход 3 → 4 блок (ломаная линия) -->
+<div class="divider-rough">
+    <svg viewBox="0 0 1200 50" preserveAspectRatio="none">
+        <polyline points="0,25 40,5 80,45 120,10 160,40 200,8 240,42 280,15 320,38 360,5 400,45 440,12 480,40 520,8 560,42 600,15 640,38 680,5 720,45 760,12 800,40 840,8 880,42 920,15 960,38 1000,5 1040,45 1080,12 1120,40 1160,8 1200,25" 
+              fill="none" stroke="url(#roughGrad1)" stroke-width="4"/>
+        <defs>
+            <linearGradient id="roughGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4a7aff"/>
+                <stop offset="50%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+            </linearGradient>
+        </defs>
+    </svg>
+</div>
+    <!-- Блок с промокодом -->
+              <!-- Блок с промокодом -->
+    <section class="promo">
+        <div class="container">
+            <div class="promo-block">
+                <div class="promo-content">
+                    <span class="promo-badge">🎁 АКЦИЯ</span>
+                    <h3>Промокод на <span>500 ₽</span></h3>
+                    <p>Используй промокод при первом посещении и получи скидку 500 рублей на любой тариф</p>
+                    <div class="promo-code-wrapper">
+                        <span class="promo-code" id="promoCode">CYBERRAVE</span>
+                        <button class="promo-copy" onclick="copyPromo()">📋 Копировать</button>
+                    </div>
+                    <p class="promo-hint">* Акция действует для новых посетителей</p>
+                </div>
+                <div class="promo-icon">
+                    <span>🔥
+                         
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Переход 4 → 5 блок (ломаная линия) -->
+   <!-- Переход 4 → 5 блок (ломаная линия) -->
+<div class="divider-rough">
+    <svg viewBox="0 0 1200 50" preserveAspectRatio="none">
+        <polyline points="0,25 40,5 80,45 120,10 160,40 200,8 240,42 280,15 320,38 360,5 400,45 440,12 480,40 520,8 560,42 600,15 640,38 680,5 720,45 760,12 800,40 840,8 880,42 920,15 960,38 1000,5 1040,45 1080,12 1120,40 1160,8 1200,25" 
+              fill="none" stroke="url(#roughGrad1)" stroke-width="4"/>
+        <defs>
+            <linearGradient id="roughGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4a7aff"/>
+                <stop offset="50%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+            </linearGradient>
+        </defs>
+    </svg>
+</div>
+        <!-- Пятый блок - Контакты -->
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <div class="contacts-header">
+    <h2 class="contacts-title">КОНТАКТЫ</h2>
+    <p class="subtitle">Приходи, Играй, Побеждай.</p>
+</div>
+            <div class="contacts-grid">
+                <div class="contacts-info">
+                    <div class="contact-item">
+    <div class="contact-icon">
+                <img src="https://img.icons8.ru/?size=100&id=44034&format=png&color=000000" alt="VK" class="social-icon" width="40" height="40">
+    </div>
+    <div>
+        <h4>Телефон</h4>
+        <a href="tel:+79628194063" class="contact-phone">+7 (962) 819-40-63</a>
+    </div>
+</div>
+                    <div class="contact-item contact-email-click" onclick="openModal()">
+                        <div class="contact-icon">
+                            <img src="https://img.icons8.ru/?size=100&id=44829&format=png&color=000000" alt="VK" class="social-icon" width="40" height="40">
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p class="contact-email-text">mishapalaev225@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contacts-social">
+                    <div class="social-header">
+                        <h4>Мы в соцсетях</h4>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://t.me/ваш_канал" target="_blank" class="social-link">
+                            <img src="https://img.icons8.ru/?size=100&id=114954&format=png&color=000000" alt="VK" class="social-icon" width="20" height="20">
+                             Telegram</a>
+                        <a href="https://vk.ru/zemonm" target="_blank" class="social-link">
+                                   <img src="https://img.icons8.ru/?size=100&id=dSdVIYLfZB7v&format=png&color=000000" alt="VK" class="social-icon" width="20" height="20"> 
+                            VK</a>
+                        <a href="https://instagram.com/ваш_канал" target="_blank" class="social-link">
+                             <img src="https://img.icons8.ru/?size=100&id=43625&format=png&color=000000" alt="VK" class="social-icon" width="20" height="20">
+                            Instagram</a>
+                        <a href="https://discord.gg/ваш_сервер" target="_blank" class="social-link">
+                           <img src="https://img.icons8.ru/?size=100&id=61604&format=png&color=000000" alt="VK" class="social-icon" width="20" height="20">  
+                            Discord</a>
+                    </div>
+                </div>
+            </div>
+     
+    <div class="contacts-map">
+    <script type="text/javascript" charset="utf-8" async 
+        src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A8c175bbb5cb7bf3ee19a6435cce4be05ed9856f333335d2d9d6ad28a4a38c94b&amp;width=100%25&amp;height=400&amp;lang=ru_RU&amp;scroll=true">
+    </script>
+</div>
+        </div>
+    </section>
+
+        <!-- Модальное окно для отправки сообщения -->
+    <div class="modal" id="emailModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3>
+                <img src="https://img.icons8.ru/?size=100&id=44829&format=png&color=000000" alt="VK" class="social-icon" width="40" height="40">
+                 Написать нам</h3>
+            <p>Отправьте сообщение, и мы ответим вам в ближайшее время</p>
+            <form id="emailForm" onsubmit="sendEmail(event)">
+                <input type="text" id="userName" placeholder="Ваше имя" required>
+                <input type="text" id="userEmail" placeholder="Ваш email" required>
+                <textarea id="userMessage" placeholder="Ваше сообщение" rows="5" required></textarea>
+                <button type="submit" class="cta-btn">Отправить</button>
+            </form>
+            <div id="formStatus" class="form-status"></div>
+        </div>
+    </div>
+            <!-- Разделитель между 5 и 6 блоком -->
+    <div class="divider-footer"></div>
+
+       <!-- Шестой блок - Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="footer-logo-text">Cyber Rave</span>
+                </div>
+               <div class="footer-social">
+    <a href="https://t.me/Mikhail_Palaev" target="_blank" class="footer-social-link">
+         <img src="https://img.icons8.ru/?size=100&id=114954&format=png&color=000000" alt="VK" class="social-icon" width="40" height="40">
+    
+    </a>
+    <a href="https://vk.ru/zemonm" target="_blank" class="footer-social-link">
+        <img src="https://img.icons8.ru/?size=100&id=dSdVIYLfZB7v&format=png&color=000000" alt="VK" class="social-icon" width="40" height="40">
+    
+    </a>
+    <a href="https://instagram.com/ваш_канал" target="_blank" class="footer-social-link">
+        <img src="https://img.icons8.ru/?size=100&id=43625&format=png&color=000000" alt="VK" class="social-icon" width="40" height="40">
+    
+    </a>
+    <a href="https://discord.gg/ваш_сервер" target="_blank" class="footer-social-link">
+        <img src="https://img.icons8.ru/?size=100&id=61604&format=png&color=000000" alt="VK" class="social-icon" width="40" height="40">
+    </a>
+</div>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-nav-center">
+                <a onclick="location.href='/prices.html#prices'">Выбрать клуб</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#contacts">Контакты</a>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 Cyber Rave. Все права защищены. 18+</p>
+            </div>
+        </div>
+    </footer>
+
+
+</main>  <!-- Закрываем main -->
+</body>
+</html>
+    
